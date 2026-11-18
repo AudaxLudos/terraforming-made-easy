@@ -1,0 +1,126 @@
+[center]
+[img]https://i.imgur.com/TUSJ2jb.gif[/img]
+
+[size=36pt]Terraforming Made Easy [color=blue]2.10.6[/color][/size]
+
+[url="https://www.patreon.com/posts/104646187"][img]https://img.shields.io/github/downloads/audaxludos/terraforming-made-easy/total?style=for-the-badge&label=Download%20Latest[/img][/url] [url="https://raw.githubusercontent.com/AudaxLudos/terraforming-made-easy/main/CHANGELOG.txt"][img]https://img.shields.io/github/v/release/AudaxLudos/terraforming-made-easy?style=for-the-badge&label=Changelog[/img][/url] [url="https://github.com/AudaxLudos/terraforming-made-easy/releases"][img]https://img.shields.io/badge/Releases%20-%20GitHub%20-%20light%20green?style=for-the-badge[/img][/url]
+
+[size=12pt][color=red]Compatibility:[/color][/size]
+Safe to add mid-game
+Not compatible with saves on 2.9.8 and below
+Not safe to remove mid-game
+No known mod conflicts
+
+[size=12pt][color=red]Integrations:[/color][/size]
+LunaLib - Has native support for mod settings
+AotD-VoK - Has native support for research system.
+[hr]
+A mod that adds new structures that can terraform planets, change the visuals of a planet,
+and construct megastructures like orbital stations. Adds an option to build small domain like nav buoys.
+[/center]
+
+[spoiler=Previews]
+[center]
+Click the image to enlarge
+[img width=480]https://i.imgur.com/bnlFsHs.png[/img][img width=480]https://i.imgur.com/pQ0LLWb.png[/img]
+[/center]
+[/spoiler]
+[spoiler=Structures]
+[ctable bg=#1a1a1a border=#555555 round=6 width=100%]
+[ctr][ctd][b]Agricultural Laboratory[/b][/ctd]
+[ctd]Thanks to the extensive agricultural research on Gilead and Eventide, advancing agricultural science tailored to each planet can be achieved within a reasonable timeframe. From enriching soil fertility to bioengineering robust crops, this facility enables the creation and improvement of farmland on habitable planets.[br][b]Can terraform farming conditions of a planet[/b][/ctd][/ctr]
+[ctr][ctd][b]Atmosphere Regulator[/b][/ctd]
+[ctd]Massive industrial vents and pumps are built near volcanoes and underground chemical deposits. These structures are then use to carefully pump or vent material in to the atmosphere causing it to change with time.[br][b]Can terraform atmospheric conditions of a planet[/b][/ctd][/ctr]
+[ctr][ctd][b]Construction Grid[/b][/ctd]
+[ctd]A massive orbital framework designed to serve as the foundation for large-scale engineering projects. Functioning as both scaffolding and logistical hub, it provides the structural stability, docking points, and assembly systems required for construction.[br][b]Can construct megastructures like orbital stations, gates, etc.[/b][/ctd][/ctr]
+[ctr][ctd][b]Element Synthesizer[/b][/ctd]
+[ctd]By studying plasma furnaces and quantum-catalytic reactions, this high-end research facility pioneers methods to refine common minerals into valuable rare ores and volatile compounds. The research enables colonies to manufacture synthetic deposits that function as though they were naturally occurring.[br][b]Can terraform rare mineral conditions of a planet[/b][/ctd][/ctr]
+[ctr][ctd][b]Geomorphology Station[/b][/ctd]
+[ctd]A planetary-scale installation capable of reshaping social and geological environments. Through methods such as irradiation, engineered plagues, induced flooding, or the introduction of invasive species, it can transform geology and biospheres to suit specific agendas. Colonies may use it to exploit resources or impose control over resistant populations.[br][b]Can terraform environmental and social conditions of a planet[/b][/ctd][/ctr]
+[ctr][ctd][b]Mineral Replicator[/b][/ctd]
+[ctd]By harnessing catalytic forges and molecular synthesis, this facility develops methods to replicate common ores and organic materials from trace compounds. The research enables colonies to produce synthetic deposits that function as if they were naturally occurring.[br][b]Can terraform common mineral conditions of a planet[/b][/ctd][/ctr]
+[ctr][ctd][b]Planetary Hologram[/b][/ctd]
+[ctd]Holographic emitters are launched into orbit around a planet, forming an interconnected net. These emitters can be calibrated to project a wide range of holographic visuals, from masking a volcanic world to appear as a lush, terran paradise to disguising a populated, habitable planet as a lifeless, barren rock.[br][b]Can change the visuals of a planet[/b][/ctd][/ctr]
+[ctr][ctd][b]Stellar Manufactory[/b][/ctd]
+[ctd]An industrial complex dedicated to manufacturing parts and materials for constructing small terraforming orbital structures. From weather stations to stellar shades and mirrors, these installations are used to manipulate a planet's temperature, weather, and lighting.[br][b]Can terraform weather, temperature and lighting conditions of a planet[/b][/ctd][/ctr]
+[ctr][ctd][b]Terrestrial Engine[/b][/ctd]
+[ctd]Built deep beneath the planet’s surface is a network of graviton projectors and seismic regulators. These systems manipulate tectonic stresses and gravitational harmonics. By redistributing planetary mass and directing geologic energy, they can stabilize or trigger fault lines, or even alter gravitational force.[br][b]Can terraform tectonic and gravitational conditions of a planet[/b][/ctd][/ctr]
+[ctr][ctd][b]Unification Center[/b][/ctd]
+[ctd]A centralized government is created to unify the various polities on a colonized planet. Representatives from these polities can be directed to issue mandates to their respective populations to pursue specific goals or agendas, allowing a colony to specialize in different areas, from economic enrichment to military development.[br][b]Can issue mandates that specializes the planet for specific purposes[/b][/ctd][/ctr]
+[/ctable]
+[/spoiler]
+[spoiler="How to Use"]
+1. Build a structure from this mod on a colony you own and wait for the structure to finish building
+3. Right click the structure then select the terraforming option button
+4. Select a planetary condition you want to add or remove then click the start button
+6. Wait for the structure to finish terraforming and you are done
+[/spoiler]
+[spoiler="Terraforming Guide"]
+1. Habitable planets appear when all -50% hazard conditions are removed (Terran, etc.).
+    - Habitable hot planets appear when a hot condition is added (Jungle, Arid, etc.).
+    - Habitable cold planets appear when a cold condition is added (Tundra, etc.).
+    - Habitable water-surface planets appear when a water-surface condition is added (Water Planet).
+2. Lava planets appear when a Very Hot condition or Extreme Tectonic Activity condition is added.
+3. Barren planets appear when a No Atmosphere condition is added (Cast Iron, Venus-Like, Bombarded, etc.).
+    - Rocky unstable planets appear when any Tectonic Activity condition is added.
+    - Rocky ice planets appear when a Cold condition is added.
+4. Frozen planets appear when a Very Cold condition is added.
+5. Toxic planets appear when a Toxic condition is added.
+6. Irradiated planets appear when an Irradiated condition is added.
+7. Cryovolcanic planets appear when both a Very Cold condition and any Tectonic Activity condition are present.
+8. Ice giants appear when any Cold condition is added to a gas giant.
+9. Gas giants appear when any Hot condition is added to a gas giant, or when all temperature conditions are removed from one.
+
+[b]How the final planet type is determined[/b]
+The rules are checked in order, starting with rule 1. Each rule is evaluated using the planet's current conditions after terraforming.
+
+If a rule matches, its corresponding planet type is selected. However, the subsequent rules are also checked to see if any of them result in a different planet type. This continues until a rule fails, at which point the last successfully selected planet type becomes the final result.
+
+For example, if a planet qualifies as Barren but also has the Toxic condition, it will become a Toxic planet. Similarly, if it qualifies as Barren but no subsequent rule changes its type, it will remain Barren.
+[/spoiler]
+[spoiler=Settings]
+- Option to configure the cost multiplier for terraforming and megastructure projects:
+    - Low = 0.5x
+    - Normal = 1.0x
+    - High = 2.0x
+    - Custom = Set your own multiplier
+- Option to set the cost mode multiplier of terraforming and megastructure projects
+    - Fast = 0.5x
+    - Normal = 1.0x
+    - Slow = 2.0x
+    - Custom = Set your own multiplier
+
+- If you have lunalib, options are in the mod settings
+- If you don't have lunalib, options are in the settings.json file located in "thismodname/data/config/..."
+
+[spoiler=Advance]
+- You need a text editor to modify the files mentioned below
+    - I recommend ModernCSV, RonsDataEdit to edit csv files
+    - I recommend VSCode, Notepad++ to edit txt, json files
+- Restart the game for any changes to the files mentioned below
+
+- To modify or add terraforming projects, open terraforming_options.csv file in "thismodname/data/campaign/terraformingmadeeasy..."
+- To modify or add megastructure projects open megastructure_options.csv file in "thismodname/data/campaign/terraformingmadeeasy..."
+
+- Vanilla conditions are found in market_conditions.csv file in "starsector-core/data/campaign/..."
+- Vanilla industries are found in industries.csv file in "starsector-core/data/campaign/..."
+- Vanilla entities are found in custom_entities.json file in "starsector-core/data/config/..."
+
+- Modded conditions are found in market_conditions.csv file in "mods/modname/data/campaign/..."
+- Modded industries are found in industries.csv file in "mods/modname/data/campaign/..."
+- Modded entities are found in custom_entities.json file in "mods/modname/data/config/..."
+[/spoiler]
+[/spoiler]
+
+[center]
+Need help or want to send feedback, you can make a post on this thread.
+Want to support me? you can do so through my Patreon page.
+
+[url="https://www.patreon.com/audaxludos/"][img]https://img.shields.io/badge/patreon-%23f96854?style=for-the-badge&logo=patreon[/img][/url]
+[hr]
+[size=18pt][color=teal]Credits[/color][/size]
+[b][url="https://fractalsoftworks.com/forum/index.php?action=profile;u=7678"]Wispborne[/url][/b] - for the starsector intellij mod template and the github action script.
+[b][url="https://fractalsoftworks.com/forum/index.php?action=profile;u=11382"]Kentington[/url][/b] - for the implementation of changing planet visuals in DIY planets.
+[b][url="https://discord.com/invite/a8AWVcPCPr"]starsector community[/url][/b] - for many resources in regard to modding and spriting.
+[b][url="https://fractalsoftworks.com/"]Alex and Co[/url][/b] - for making a great game and community.
+[/center]
