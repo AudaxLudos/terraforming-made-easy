@@ -8,7 +8,6 @@ import com.fs.starfarer.api.impl.campaign.ids.Stats;
 import com.fs.starfarer.api.ui.TooltipMakerAPI;
 import com.fs.starfarer.api.util.Misc;
 import terraformingmadeeasy.TMEIds;
-import terraformingmadeeasy.Utils;
 
 public class WasteWorld extends BaseMarketConditionPlugin {
     public static final float OTHER_MARKET_ACCESS_MOD = 0.25f;
@@ -26,17 +25,14 @@ public class WasteWorld extends BaseMarketConditionPlugin {
 
     @Override
     public void apply(String id) {
-        MarketAPI wasteWorldMarket = Utils.getLargestMarketWithCondition(this.market.getContainingLocation(), this.market.getFactionId(), "tme_waste_world");
-        if (wasteWorldMarket != null) {
-            for (MarketAPI otherMarket : Misc.getMarketsInLocation(this.market.getContainingLocation(), this.market.getFactionId())) {
-                if (otherMarket.hasCondition(TMEIds.WASTE_WORLD)) {
-                    otherMarket.getAccessibilityMod().unmodify(id);
-                    otherMarket.getHazard().unmodify(id);
-                    continue;
-                }
-                otherMarket.getAccessibilityMod().modifyFlat(id, OTHER_MARKET_ACCESS_MOD, "Nearby waste world");
-                otherMarket.getHazard().modifyFlat(id, -OTHER_MARKET_HAZARD_MOD, "Nearby waste world");
+        for (MarketAPI otherMarket : Misc.getMarketsInLocation(this.market.getContainingLocation(), this.market.getFactionId())) {
+            if (otherMarket.hasCondition(TMEIds.WASTE_WORLD)) {
+                otherMarket.getAccessibilityMod().unmodify(id);
+                otherMarket.getHazard().unmodify(id);
+                continue;
             }
+            otherMarket.getAccessibilityMod().modifyFlat(id, OTHER_MARKET_ACCESS_MOD, "Nearby waste world");
+            otherMarket.getHazard().modifyFlat(id, -OTHER_MARKET_HAZARD_MOD, "Nearby waste world");
         }
 
         this.market.getHazard().modifyFlat(id, MARKET_HAZARD_MOD, "Waste World");
@@ -48,18 +44,16 @@ public class WasteWorld extends BaseMarketConditionPlugin {
             }
 
             Industry ind = this.market.getIndustry(industryId);
-            ind.getSupplyBonusFromOther().modifyFlat(id, SUPPLY_MOD, "Hive World");
+            ind.getSupplyBonusFromOther().modifyFlat(id, SUPPLY_MOD, "Waste World");
         }
     }
 
     @Override
     public void unapply(String id) {
-        MarketAPI wasteWorldMarket = Utils.getLargestMarketWithCondition(this.market.getContainingLocation(), this.market.getFactionId(), "tme_waste_world");
-        if (wasteWorldMarket == null) {
-            for (MarketAPI otherMarket : Misc.getMarketsInLocation(this.market.getContainingLocation(), this.market.getFactionId())) {
-                otherMarket.getAccessibilityMod().unmodify(id);
-                otherMarket.getHazard().unmodify(id);
-            }
+        // Modifier ids are unique per market, so this only removes what this waste world added
+        for (MarketAPI otherMarket : Misc.getMarketsInLocation(this.market.getContainingLocation(), this.market.getFactionId())) {
+            otherMarket.getAccessibilityMod().unmodify(id);
+            otherMarket.getHazard().unmodify(id);
         }
 
         this.market.getHazard().unmodify(id);
