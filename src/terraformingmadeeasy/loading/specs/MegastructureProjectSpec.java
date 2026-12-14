@@ -6,6 +6,8 @@ import com.fs.starfarer.api.campaign.CustomEntitySpecAPI;
 public class MegastructureProjectSpec {
     private String id;
     private String customEntityId;
+    private String name;
+    private String icon;
 
     private boolean unlocked;
 
@@ -31,6 +33,22 @@ public class MegastructureProjectSpec {
 
     public void setCustomEntityId(String customEntityId) {
         this.customEntityId = customEntityId;
+    }
+
+    public String getName() {
+        return this.name;
+    }
+
+    public void setName(String name) {
+        this.name = name;
+    }
+
+    public String getIcon() {
+        return this.icon;
+    }
+
+    public void setIcon(String icon) {
+        this.icon = icon;
     }
 
     public boolean isUnlocked() {

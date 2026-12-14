@@ -14,15 +14,15 @@ import terraformingmadeeasy.loading.SpecStore;
 
 public class ModPlugin extends BaseModPlugin {
     @Override
-    public void onApplicationLoad() {
-        SpecStore.loadTerraformingProjectSpecs();
-        SpecStore.loadMegastructureProjectSpecs();
-        Settings.load();
-    }
-
-    @Override
     public void onCodexDataGenerated() {
+        // Load specs here to guarantee modded data are loaded, mostly for planetary hologram.
+        SpecStore.loadTerraformingProjectSpecs();
+        SpecStore.loadPlanetaryHologramProjectSpecs();
+        SpecStore.loadMegastructureProjectSpecs();
+
+        Settings.load();
         Settings.makeTerraformingSpecsCompatibleWithAoTD();
+
         TerraformingIndustryCodexEntry.replaceCodexEntry(TMEIds.AGRICULTURAL_LABORATORY);
         TerraformingIndustryCodexEntry.replaceCodexEntry(TMEIds.ATMOSPHERE_REGULATOR);
         TerraformingIndustryCodexEntry.replaceCodexEntry(TMEIds.ELEMENT_SYNTHESIZER);

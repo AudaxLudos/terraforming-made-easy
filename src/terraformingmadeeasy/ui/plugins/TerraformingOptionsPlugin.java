@@ -5,6 +5,7 @@ import com.fs.starfarer.api.campaign.econ.MarketAPI;
 import com.fs.starfarer.api.characters.MarketConditionSpecAPI;
 import com.fs.starfarer.api.ui.*;
 import terraformingmadeeasy.Settings;
+import terraformingmadeeasy.TMEIds;
 import terraformingmadeeasy.Utils;
 import terraformingmadeeasy.industries.TerraformingIndustry;
 import terraformingmadeeasy.loading.specs.TerraformingProjectSpec;
@@ -14,6 +15,7 @@ import java.awt.*;
 import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.List;
+import java.util.Objects;
 
 public class TerraformingOptionsPlugin extends RefreshableUIPlugin {
     protected TooltipMakerAPI parentTooltip;
@@ -58,22 +60,23 @@ public class TerraformingOptionsPlugin extends RefreshableUIPlugin {
         }).reversed());
 
         for (TerraformingProjectSpec project : filteredProjects) {
-            MarketConditionSpecAPI spec = Global.getSettings().getMarketConditionSpec(project.getConditionId());
-            boolean conditionForRemoval = this.market != null && this.market.hasCondition(spec.getId());
-            float buildTime = Math.round(project.getBuildTime() * Settings.BUILD_TIME_MULTIPLIER);
-            float baseCost = project.getCost();
-            float removalCostMult = !conditionForRemoval ? 1f : Settings.REMOVAL_COST_MULTIPLIER;
-            float totalCost = Math.round(baseCost * removalCostMult * Settings.BUILD_COST_MULTIPLIER);
+            boolean conditionForRemoval = this.market != null && this.market.hasCondition(project.getConditionId());
+            float buildTime = project.getBuildTime() * Settings.BUILD_TIME_MULTIPLIER;
+            float totalCost = Math.round(project.getCost(this.market));
             boolean canAfford = Utils.canAfford(totalCost);
-            boolean canAffordAndBuild = canAfford && (conditionForRemoval || Utils.canPerformProject(this.market, project));
-            String name = spec.getName();
+            boolean canPerform = conditionForRemoval || Utils.canPerformProject(this.market, project);
+            boolean canAffordAndBuild = canAfford && canPerform;
             String prefix = conditionForRemoval ? "Remove " : "Add ";
+            String name = project.getName();
             String suffix = "";
-            String icon = spec.getIcon();
+            String icon = project.getIcon();
 
+            if (Objects.equals(project.getStructureId(), TMEIds.PLANETARY_HOLOGRAM)) {
+                prefix = "Apply ";
+                suffix = " Type Visual";
+            }
             if (this.forCodex) {
                 prefix = "";
-                suffix = "";
             }
 
             CustomPanelAPI rowPanel = this.mainPanel.createCustomPanel(this.width, 44f, this);

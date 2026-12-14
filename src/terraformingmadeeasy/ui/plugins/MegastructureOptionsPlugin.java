@@ -1,7 +1,6 @@
 package terraformingmadeeasy.ui.plugins;
 
 import com.fs.starfarer.api.Global;
-import com.fs.starfarer.api.campaign.CustomEntitySpecAPI;
 import com.fs.starfarer.api.campaign.econ.MarketAPI;
 import com.fs.starfarer.api.ui.*;
 import com.fs.starfarer.api.util.Misc;
@@ -50,13 +49,12 @@ public class MegastructureOptionsPlugin extends RefreshableUIPlugin {
         this.mainElem = this.mainPanel.createUIElement(this.width, this.height, !this.forCodex);
 
         for (MegastructureProjectSpec project : this.projectOptions) {
-            CustomEntitySpecAPI spec = Global.getSettings().getCustomEntitySpec(project.getCustomEntityId());
             float buildTime = Math.round(project.getBuildTime() * Settings.BUILD_TIME_MULTIPLIER);
             float totalCost = Math.round(project.getCost() * Settings.BUILD_COST_MULTIPLIER);
             boolean canAfford = Utils.canAfford(totalCost);
             boolean canAffordAndBuild = canAfford && MegastructureIndustry.canBuildMegastructure(this.market, project);
-            String name = spec.getDefaultName();
-            String icon = spec.getInteractionImage();
+            String name = project.getName();
+            String icon = project.getIcon();
 
             CustomPanelAPI rowPanel = this.mainPanel.createCustomPanel(this.width, 44f, this);
             TooltipMakerAPI rowButtonElem = rowPanel.createUIElement(this.width, 44f, false);

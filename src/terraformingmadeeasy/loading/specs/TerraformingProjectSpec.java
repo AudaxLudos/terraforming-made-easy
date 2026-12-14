@@ -10,6 +10,8 @@ public class TerraformingProjectSpec {
     private String structureId;
     private String conditionId;
     private String planetSpecOverride;
+    private String name;
+    private String icon;
 
     private boolean unlocked;
     private boolean changeGasGiants;
@@ -21,13 +23,6 @@ public class TerraformingProjectSpec {
     private String hatedConditions;
     private String likedIndustries;
     private String hatedIndustries;
-
-    public String getName(MarketAPI market) {
-        MarketConditionSpecAPI conditionSpec = getConditionSpec();
-        boolean hasCondition = market.hasCondition(this.conditionId);
-        String prefix = hasCondition ? "Remove " : "Add ";
-        return prefix + conditionSpec.getName();
-    }
 
     public MarketConditionSpecAPI getConditionSpec() {
         return Global.getSettings().getMarketConditionSpec(this.conditionId);
@@ -65,6 +60,22 @@ public class TerraformingProjectSpec {
         this.planetSpecOverride = planetSpecOverride;
     }
 
+    public String getName() {
+        return this.name;
+    }
+
+    public void setName(String name) {
+        this.name = name;
+    }
+
+    public String getIcon() {
+        return this.icon;
+    }
+
+    public void setIcon(String icon) {
+        this.icon = icon;
+    }
+
     public boolean isUnlocked() {
         return this.unlocked;
     }
@@ -90,6 +101,9 @@ public class TerraformingProjectSpec {
     }
 
     public float getCost(MarketAPI market) {
+        if (market == null) {
+            return this.cost;
+        }
         boolean hasCondition = market.hasCondition(this.conditionId);
         float removalMult = hasCondition ? Settings.REMOVAL_COST_MULTIPLIER : 1f;
         return this.cost * removalMult * Settings.BUILD_COST_MULTIPLIER;
