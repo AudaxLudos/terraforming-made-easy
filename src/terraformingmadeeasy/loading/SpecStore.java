@@ -1,7 +1,9 @@
 package terraformingmadeeasy.loading;
 
 import com.fs.starfarer.api.Global;
+import com.fs.starfarer.api.campaign.CustomEntitySpecAPI;
 import com.fs.starfarer.api.campaign.PlanetSpecAPI;
+import com.fs.starfarer.api.characters.MarketConditionSpecAPI;
 import com.fs.starfarer.api.impl.campaign.procgen.PlanetGenDataSpec;
 import org.json.JSONArray;
 import org.json.JSONObject;
@@ -31,8 +33,12 @@ public class SpecStore {
                 spec.setStructureId(rowData.getString("structureId"));
                 spec.setConditionId(rowData.getString("conditionId"));
                 spec.setPlanetSpecOverride(rowData.optString("planetSpecOverride"));
-                spec.setName(spec.getConditionSpec().getName());
-                spec.setIcon(spec.getConditionSpec().getIcon());
+                MarketConditionSpecAPI condSpec = spec.getConditionSpec();
+                if (condSpec == null) {
+                    continue;
+                }
+                spec.setName(condSpec.getName());
+                spec.setIcon(condSpec.getIcon());
 
                 spec.setUnlocked(rowData.optBoolean("unlocked"));
                 spec.setChangeGasGiants(rowData.optBoolean("changeGasGiants"));
@@ -101,8 +107,12 @@ public class SpecStore {
                 }
                 spec.setId(rowData.getString("id"));
                 spec.setCustomEntityId(rowData.getString("customEntityId"));
-                spec.setName(spec.getCustomEntitySpec().getDefaultName());
-                spec.setIcon(spec.getCustomEntitySpec().getInteractionImage());
+                CustomEntitySpecAPI entitySpec = spec.getCustomEntitySpec();
+                if (entitySpec == null) {
+                    continue;
+                }
+                spec.setName(entitySpec.getDefaultName());
+                spec.setIcon(entitySpec.getInteractionImage());
 
                 spec.setUnlocked(rowData.optBoolean("unlocked"));
 
