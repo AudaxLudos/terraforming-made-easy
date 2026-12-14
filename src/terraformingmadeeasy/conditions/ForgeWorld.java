@@ -1,27 +1,31 @@
 package terraformingmadeeasy.conditions;
 
 import com.fs.starfarer.api.Global;
-import com.fs.starfarer.api.campaign.econ.Industry;
 import com.fs.starfarer.api.impl.campaign.econ.BaseMarketConditionPlugin;
 import com.fs.starfarer.api.impl.campaign.ids.Industries;
 import com.fs.starfarer.api.impl.campaign.ids.Stats;
 import com.fs.starfarer.api.ui.TooltipMakerAPI;
 import com.fs.starfarer.api.util.Misc;
-import terraformingmadeeasy.Settings;
+import terraformingmadeeasy.Utils;
 
 public class ForgeWorld extends BaseMarketConditionPlugin {
     public static final float FLEET_QUALITY_MOD = 0.50f;
     public static final float CUSTOM_PRODUCTION_MULT = 0.50f;
     public static final int MAX_INDUSTRIES_BONUS = 1;
     public static final int SUPPLY_BONUS = 1;
-    public final String[] industryIds = {
-            Industries.ORBITALWORKS, Industries.MINING, Industries.REFINING, Industries.FUELPROD
-    };
-    public final String[] aotdVokIndustryIds = {
-            "supplyheavy", "weaponheavy", "triheavy", "hegeheavy", "orbitalheavy", "stella_manufactorium", "nidavelir_complex",
-            "fracking", "mining_megaplex", "pluto_station",
-            "crystalizator", "isotope_separator", "policrystalizator", "cascade_reprocesor",
-            "blast_processing"
+    // Industries that get the supply bonus. AoTD: VoK ids that replace or upgrade the vanilla ones;
+    // ids the market does not have (e.g. AoTD not installed) are skipped
+    public static final String[] INDUSTRY_IDS = {
+            // Vanilla
+            Industries.ORBITALWORKS, Industries.MINING, Industries.REFINING, Industries.FUELPROD,
+            // AoTD heavy industry
+            "triheavy", "hegeheavy", "aotd_macro_industrial_complex", "nidavelir_complex",
+            // AoTD mining
+            "aotd_extractive_operation", "aotd_plasma_harvester", "aotd_mining_megaplex", "pluto_station",
+            // AoTD refining
+            "aotd_smelting", "aotd_crystalizator", "aotd_enrichment_facility",
+            // AoTD fuel production
+            "aotd_fuel_refinery",
     };
 
     @Override
@@ -29,24 +33,7 @@ public class ForgeWorld extends BaseMarketConditionPlugin {
         this.market.getStats().getDynamic().getMod(Stats.PRODUCTION_QUALITY_MOD).modifyFlat(id, FLEET_QUALITY_MOD, "Forge World");
         Global.getSector().getPlayerStats().getDynamic().getMod(Stats.CUSTOM_PRODUCTION_MOD).modifyMult(id, 1f + CUSTOM_PRODUCTION_MULT, "Forge World (" + this.market.getName() + ")");
         this.market.getStats().getDynamic().getMod(Stats.MAX_INDUSTRIES).modifyFlat(id, MAX_INDUSTRIES_BONUS, "Forge World");
-        for (String industryId : this.industryIds) {
-            if (!this.market.hasIndustry(industryId)) {
-                continue;
-            }
-
-            Industry ind = this.market.getIndustry(industryId);
-            ind.getSupplyBonusFromOther().modifyFlat(id, SUPPLY_BONUS, "Forge World");
-        }
-
-        if (Settings.isAoTDVoKEnabled()) {
-            for (String industryId : this.aotdVokIndustryIds) {
-                if (!this.market.hasIndustry(industryId)) {
-                    continue;
-                }
-                Industry ind = this.market.getIndustry(industryId);
-                ind.getSupplyBonusFromOther().modifyFlat(id, SUPPLY_BONUS, "Forge World");
-            }
-        }
+        Utils.modifySupplyBonus(this.market, id, INDUSTRY_IDS, SUPPLY_BONUS, "Forge World");
     }
 
     @Override
@@ -54,25 +41,7 @@ public class ForgeWorld extends BaseMarketConditionPlugin {
         this.market.getStats().getDynamic().getMod(Stats.PRODUCTION_QUALITY_MOD).unmodify(id);
         Global.getSector().getPlayerStats().getDynamic().getMod(Stats.CUSTOM_PRODUCTION_MOD).unmodify(id);
         this.market.getStats().getDynamic().getMod(Stats.MAX_INDUSTRIES).unmodify(id);
-        for (String industryId : this.industryIds) {
-            if (!this.market.hasIndustry(industryId)) {
-                continue;
-            }
-
-            Industry ind = this.market.getIndustry(industryId);
-            ind.getSupplyBonusFromOther().unmodify(id);
-        }
-
-        if (Settings.isAoTDVoKEnabled()) {
-            for (String industryId : this.aotdVokIndustryIds) {
-                if (!this.market.hasIndustry(industryId)) {
-                    continue;
-                }
-
-                Industry ind = this.market.getIndustry(industryId);
-                ind.getSupplyBonusFromOther().unmodify(id);
-            }
-        }
+        Utils.unmodifySupplyBonus(this.market, id, INDUSTRY_IDS);
     }
 
     @Override

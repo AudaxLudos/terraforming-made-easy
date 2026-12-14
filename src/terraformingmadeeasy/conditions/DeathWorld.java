@@ -1,6 +1,5 @@
 package terraformingmadeeasy.conditions;
 
-import com.fs.starfarer.api.campaign.econ.Industry;
 import com.fs.starfarer.api.campaign.econ.MarketConditionAPI;
 import com.fs.starfarer.api.impl.campaign.econ.BaseMarketConditionPlugin;
 import com.fs.starfarer.api.impl.campaign.ids.Industries;
@@ -8,7 +7,7 @@ import com.fs.starfarer.api.impl.campaign.ids.Stats;
 import com.fs.starfarer.api.ui.Alignment;
 import com.fs.starfarer.api.ui.TooltipMakerAPI;
 import com.fs.starfarer.api.util.Misc;
-import terraformingmadeeasy.Settings;
+import terraformingmadeeasy.Utils;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -19,12 +18,15 @@ public class DeathWorld extends BaseMarketConditionPlugin {
     public static final float GROUND_DEFENSE_MULT = 0.50f;
     public static final int SUPPLY_BONUS = 1;
     public final List<MarketConditionAPI> suppressedConditions = new ArrayList<>();
-    public final String[] industryIds = {
+    // Industries that get the supply bonus. AoTD: VoK ids that replace or upgrade the vanilla ones;
+    // ids the market does not have (e.g. AoTD not installed) are skipped
+    public static final String[] INDUSTRY_IDS = {
+            // Vanilla
             Industries.POPULATION, Industries.ORBITALWORKS, Industries.HIGHCOMMAND, Industries.MINING,
-    };
-    public final String[] aotdVokIndustryIds = {
-            "supplyheavy", "weaponheavy", "triheavy", "hegeheavy", "orbitalheavy", "stella_manufactorium", "nidavelir_complex",
-            "fracking", "mining_megaplex", "pluto_station"
+            // AoTD heavy industry
+            "triheavy", "hegeheavy", "aotd_macro_industrial_complex", "nidavelir_complex",
+            // AoTD mining
+            "aotd_extractive_operation", "aotd_plasma_harvester", "aotd_mining_megaplex", "pluto_station",
     };
     public int monthsActive = 0;
 
@@ -34,23 +36,7 @@ public class DeathWorld extends BaseMarketConditionPlugin {
         for (MarketConditionAPI c : this.suppressedConditions) {
             this.market.suppressCondition(c.getId());
         }
-        for (String industryId : this.industryIds) {
-            if (!this.market.hasIndustry(industryId)) {
-                continue;
-            }
-            Industry ind = this.market.getIndustry(industryId);
-            ind.getSupplyBonusFromOther().modifyFlat(id, SUPPLY_BONUS, "Death World");
-        }
-
-        if (Settings.isAoTDVoKEnabled()) {
-            for (String industryId : this.aotdVokIndustryIds) {
-                if (!this.market.hasIndustry(industryId)) {
-                    continue;
-                }
-                Industry ind = this.market.getIndustry(industryId);
-                ind.getSupplyBonusFromOther().modifyFlat(id, SUPPLY_BONUS, "Death World");
-            }
-        }
+        Utils.modifySupplyBonus(this.market, id, INDUSTRY_IDS, SUPPLY_BONUS, "Death World");
     }
 
     @Override
@@ -59,24 +45,7 @@ public class DeathWorld extends BaseMarketConditionPlugin {
         for (MarketConditionAPI c : this.suppressedConditions) {
             this.market.unsuppressCondition(c.getId());
         }
-        for (String industryId : this.industryIds) {
-            if (!this.market.hasIndustry(industryId)) {
-                continue;
-            }
-
-            Industry ind = this.market.getIndustry(industryId);
-            ind.getSupplyBonusFromOther().unmodify(id);
-        }
-        if (Settings.isAoTDVoKEnabled()) {
-            for (String industryId : this.aotdVokIndustryIds) {
-                if (!this.market.hasIndustry(industryId)) {
-                    continue;
-                }
-
-                Industry ind = this.market.getIndustry(industryId);
-                ind.getSupplyBonusFromOther().unmodify(id);
-            }
-        }
+        Utils.unmodifySupplyBonus(this.market, id, INDUSTRY_IDS);
     }
 
     @SuppressWarnings("RedundantArrayCreation")

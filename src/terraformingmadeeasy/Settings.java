@@ -139,15 +139,11 @@ public class Settings {
                         case Industries.ORBITALWORKS:
                         case Industries.HEAVYINDUSTRY: {
                             String newExpression = String.format(
-                                    "needOne:%s|%s|%s|%s|%s|%s|%s|%s|%s, ",
+                                    "needOne:%s|%s|%s|%s|%s, ",
                                     "orbitalworks",
-                                    "supplyheavy",
-                                    "aotd_macro_industrial_complex",
-                                    "weaponheavy",
                                     "triheavy",
                                     "hegeheavy",
-                                    "orbitalheavy",
-                                    "stella_manufactorium",
+                                    "aotd_macro_industrial_complex",
                                     "nidavelir_complex");
                             needOne.append(newExpression);
                             break;

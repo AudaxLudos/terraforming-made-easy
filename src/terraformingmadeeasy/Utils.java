@@ -2,6 +2,7 @@ package terraformingmadeeasy;
 
 import com.fs.starfarer.api.Global;
 import com.fs.starfarer.api.campaign.LocationAPI;
+import com.fs.starfarer.api.campaign.econ.Industry;
 import com.fs.starfarer.api.campaign.econ.MarketAPI;
 import com.fs.starfarer.api.ui.ButtonAPI;
 import com.fs.starfarer.api.util.Misc;
@@ -114,6 +115,24 @@ public class Utils {
         }
 
         return result;
+    }
+
+    public static void modifySupplyBonus(MarketAPI market, String modId, String[] industryIds, int bonus, String desc) {
+        for (String industryId : industryIds) {
+            Industry industry = market.getIndustry(industryId);
+            if (industry != null) {
+                industry.getSupplyBonusFromOther().modifyFlat(modId, bonus, desc);
+            }
+        }
+    }
+
+    public static void unmodifySupplyBonus(MarketAPI market, String modId, String[] industryIds) {
+        for (String industryId : industryIds) {
+            Industry industry = market.getIndustry(industryId);
+            if (industry != null) {
+                industry.getSupplyBonusFromOther().unmodify(modId);
+            }
+        }
     }
 
     public static boolean canAfford(float cost) {

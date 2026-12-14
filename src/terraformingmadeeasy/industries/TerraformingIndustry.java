@@ -294,20 +294,20 @@ public class TerraformingIndustry extends BaseIndustry {
                 if (market.hasIndustry(Industries.AQUACULTURE)) {
                     market.removeIndustry(Industries.AQUACULTURE, null, false);
                     market.addIndustry(Industries.FARMING);
-                } else if (market.hasIndustry("fishery")) {
-                    market.removeIndustry("fishery", null, false);
-                    market.addIndustry("subfarming");
+                } else if (market.hasIndustry("aotd_fishing_harbour")) {
+                    market.removeIndustry("aotd_fishing_harbour", null, false);
+                    market.addIndustry("aotd_subsidised_farming");
                 }
             } else if (market.hasCondition(Conditions.WATER_SURFACE)) {
                 if (market.hasIndustry(Industries.FARMING)) {
                     market.removeIndustry(Industries.FARMING, null, false);
                     market.addIndustry(Industries.AQUACULTURE);
-                } else if (market.hasIndustry("subfarming")) {
-                    market.removeIndustry("subfarming", null, false);
-                    market.addIndustry("fishery");
-                } else if (market.hasIndustry("artifarming")) {
-                    market.removeIndustry("artifarming", null, false);
-                    market.addIndustry("fishery");
+                } else if (market.hasIndustry("aotd_subsidised_farming")) {
+                    market.removeIndustry("aotd_subsidised_farming", null, false);
+                    market.addIndustry("aotd_fishing_harbour");
+                } else if (market.hasIndustry("aotd_artisanal_farming")) {
+                    market.removeIndustry("aotd_artisanal_farming", null, false);
+                    market.addIndustry("aotd_fishing_harbour");
                 }
             }
         } else {

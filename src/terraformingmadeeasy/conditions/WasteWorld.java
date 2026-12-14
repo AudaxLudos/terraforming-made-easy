@@ -1,6 +1,5 @@
 package terraformingmadeeasy.conditions;
 
-import com.fs.starfarer.api.campaign.econ.Industry;
 import com.fs.starfarer.api.campaign.econ.MarketAPI;
 import com.fs.starfarer.api.impl.campaign.econ.BaseMarketConditionPlugin;
 import com.fs.starfarer.api.impl.campaign.ids.Industries;
@@ -8,6 +7,7 @@ import com.fs.starfarer.api.impl.campaign.ids.Stats;
 import com.fs.starfarer.api.ui.TooltipMakerAPI;
 import com.fs.starfarer.api.util.Misc;
 import terraformingmadeeasy.TMEIds;
+import terraformingmadeeasy.Utils;
 
 import java.util.List;
 
@@ -18,12 +18,15 @@ public class WasteWorld extends BaseMarketConditionPlugin {
     public static final float TECH_MINING_MULT = 0.25f;
     public static final int SUPPLY_MOD = 1;
     public static final String STAT_ID = "tme_waste_world_stat_id";
-    public final String[] industryIds = {
+    // Industries that get the supply bonus. AoTD: VoK ids that replace or upgrade the vanilla ones;
+    // ids the market does not have (e.g. AoTD not installed) are skipped
+    public static final String[] INDUSTRY_IDS = {
             // Vanilla
             Industries.POPULATION, Industries.MINING, Industries.REFINING,
-            // AotD
-            "fracking", "mining_megaplex", "pluto_station",
-            "crystalizator", "isotope_separator", "policrystalizator", "cascade_reprocesor",
+            // AoTD mining
+            "aotd_extractive_operation", "aotd_plasma_harvester", "aotd_mining_megaplex", "pluto_station",
+            // AoTD refining
+            "aotd_smelting", "aotd_crystalizator", "aotd_enrichment_facility",
     };
 
     @Override
@@ -41,14 +44,7 @@ public class WasteWorld extends BaseMarketConditionPlugin {
         this.market.getHazard().modifyFlat(id, MARKET_HAZARD_MOD, "Waste World");
         this.market.getStats().getDynamic().getStat(Stats.TECH_MINING_MULT).modifyMult(id, 1f + TECH_MINING_MULT);
 
-        for (String industryId : this.industryIds) {
-            if (!this.market.hasIndustry(industryId)) {
-                continue;
-            }
-
-            Industry ind = this.market.getIndustry(industryId);
-            ind.getSupplyBonusFromOther().modifyFlat(id, SUPPLY_MOD, "Waste World");
-        }
+        Utils.modifySupplyBonus(this.market, id, INDUSTRY_IDS, SUPPLY_MOD, "Waste World");
     }
 
     @Override
@@ -75,14 +71,7 @@ public class WasteWorld extends BaseMarketConditionPlugin {
         this.market.getHazard().unmodify(id);
         this.market.getStats().getDynamic().getStat(Stats.TECH_MINING_MULT).unmodify(id);
 
-        for (String industryId : this.industryIds) {
-            if (!this.market.hasIndustry(industryId)) {
-                continue;
-            }
-
-            Industry ind = this.market.getIndustry(industryId);
-            ind.getSupplyBonusFromOther().unmodify(id);
-        }
+        Utils.unmodifySupplyBonus(this.market, id, INDUSTRY_IDS);
     }
 
     @Override
