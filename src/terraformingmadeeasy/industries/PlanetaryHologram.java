@@ -57,9 +57,8 @@ public class PlanetaryHologram extends TerraformingIndustry {
     @Override
     public void sendCompletedMessage() {
         if (this.market.isPlayerOwned()) {
-            MarketConditionSpecAPI conditionSpec = Global.getSettings().getMarketConditionSpec(this.project.getConditionId());
             MessageIntel intel = new MessageIntel("Changed the visuals of the planet %s", Misc.getBasePlayerColor(), new String[]{this.market.getName()}, Misc.getBasePlayerColor());
-            intel.addLine(BaseIntelPlugin.BULLET + "The planet's visuals are now a %s-type world", Misc.getTextColor(), new String[]{conditionSpec.getName().toLowerCase()}, Misc.getTextColor());
+            intel.addLine(BaseIntelPlugin.BULLET + "The planet's visuals are now a %s-type world", Misc.getTextColor(), new String[]{this.project.getName().toLowerCase()}, Misc.getTextColor());
             intel.setIcon(Global.getSector().getPlayerFaction().getCrest());
             intel.setSound(BaseIntelPlugin.getSoundStandardUpdate());
             Global.getSector().getCampaignUI().addMessage(intel, CommMessageAPI.MessageClickAction.COLONY_INFO, this.market);
