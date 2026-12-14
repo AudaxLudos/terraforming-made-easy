@@ -18,78 +18,65 @@ public class HiveWorld extends BaseMarketConditionPlugin implements MarketImmigr
 
     @Override
     public void apply(String id) {
-        boolean nearbyHiveWorld = Utils.getLargestMarketWithCondition(this.market.getContainingLocation(), this.market.getFactionId(), TMEIds.HIVE_WORLD) != null;
-        if (nearbyHiveWorld) {
-            for (MarketAPI otherMarket : Misc.getMarketsInLocation(this.market.getContainingLocation(), this.market.getFactionId())) {
-                boolean hasHiveWorldImmigrationMod = false;
-                for (MarketImmigrationModifier modifier : otherMarket.getTransientImmigrationModifiers()) {
-                    if (modifier instanceof HiveWorld) {
-                        hasHiveWorldImmigrationMod = true;
-                        break;
-                    }
-                }
-                if (!hasHiveWorldImmigrationMod) {
-                    otherMarket.addTransientImmigrationModifier(this);
-                }
+        for (MarketAPI otherMarket : Misc.getMarketsInLocation(this.market.getContainingLocation(), this.market.getFactionId())) {
+            if (!hasHiveWorldModifier(otherMarket)) {
+                otherMarket.addTransientImmigrationModifier(this);
             }
         }
 
         this.market.getStats().getDynamic().getMod(Stats.MAX_MARKET_SIZE).modifyFlat(id, MAX_MARKET_SIZE_MOD);
-
         for (Industry industry : this.market.getIndustries()) {
             industry.getSupplyBonusFromOther().modifyFlat(id, SUPPLY_MOD, "Hive World");
         }
     }
 
+    protected boolean hasHiveWorldModifier(MarketAPI market) {
+        for (MarketImmigrationModifier modifier : market.getTransientImmigrationModifiers()) {
+            if (modifier instanceof HiveWorld) {
+                return true;
+            }
+        }
+        return false;
+    }
+
     @Override
     public void unapply(String id) {
-        boolean nearbyHiveWorld = Utils.getLargestMarketWithCondition(this.market.getContainingLocation(), this.market.getFactionId(), TMEIds.HIVE_WORLD) != null;
-        if (!nearbyHiveWorld) {
-            for (MarketAPI otherMarket : Misc.getMarketsInLocation(this.market.getContainingLocation(), this.market.getFactionId())) {
-                for (MarketImmigrationModifier modifier : otherMarket.getTransientImmigrationModifiers()) {
-                    if (modifier instanceof HiveWorld) {
-                        otherMarket.addTransientImmigrationModifier(modifier);
-                        break;
-                    }
-                }
-            }
+        // Only remove this plugin's own modifier; another hive world re-adds its own on its next apply
+        for (MarketAPI otherMarket : Misc.getMarketsInLocation(this.market.getContainingLocation(), this.market.getFactionId())) {
+            otherMarket.removeTransientImmigrationModifier(this);
         }
 
         this.market.getStats().getDynamic().getMod(Stats.MAX_MARKET_SIZE).unmodify(id);
-
         for (Industry industry : this.market.getIndustries()) {
             industry.getSupplyBonusFromOther().unmodify(id);
         }
     }
 
     @Override
-    public void modifyIncoming(MarketAPI market, PopulationComposition incoming) {
-        float bonus = getImmigrationBonus();
-        if (bonus > 0) {
-            MarketAPI otherMarket = Utils.getLargestMarketWithCondition(this.market.getContainingLocation(), this.market.getFactionId(), TMEIds.HIVE_WORLD);
-            incoming.add(market.getFactionId(), bonus);
-            String nearby = "Nearby hive world";
-            if (market == otherMarket) {
-                nearby = "Hive world";
-            }
-            incoming.getWeight().modifyFlat(getModId(), bonus, nearby);
-        }
-    }
-
-    protected float getImmigrationBonus() {
-        MarketAPI market = Utils.getLargestMarketWithCondition(this.market.getContainingLocation(), this.market.getFactionId(), TMEIds.HIVE_WORLD);
-        float size = 3f;
-        if (market != null) {
-            size = market.getSize();
-        }
-        return IMMIGRATION_MOD * size;
+    protected void createTooltipAfterDescription(TooltipMakerAPI tooltip, boolean expanded) {
+        tooltip.addPara("%s immigration bonus to all markets in the system, based on the largest market size with hive world", 10f, Misc.getHighlightColor(), "+" + Math.round(getImmigrationBonus(getLargestHiveWorld())));
+        tooltip.addPara("%s max market size, this market can reach up to a colony size of %s", 10f, Misc.getHighlightColor(), "+" + MAX_MARKET_SIZE_MOD, "" + getMaxMarketSize(this.market));
+        tooltip.addPara("%s production to all production industries", 10f, Misc.getHighlightColor(), "+" + SUPPLY_MOD);
     }
 
     @Override
-    protected void createTooltipAfterDescription(TooltipMakerAPI tooltip, boolean expanded) {
-        tooltip.addPara("%s immigration bonus to all markets in the system, based on the largest market size with hive world", 10f, Misc.getHighlightColor(), "+" + Math.round(getImmigrationBonus()));
-        tooltip.addPara("%s max market size, this market can reach up to a colony size of %s", 10f, Misc.getHighlightColor(), "+" + MAX_MARKET_SIZE_MOD, "" + getMaxMarketSize(this.market));
-        tooltip.addPara("%s production to all applicable industries", 10f, Misc.getHighlightColor(), "+" + SUPPLY_MOD);
+    public void modifyIncoming(MarketAPI market, PopulationComposition incoming) {
+        MarketAPI largestHiveWorld = getLargestHiveWorld();
+        float bonus = getImmigrationBonus(largestHiveWorld);
+        if (bonus > 0) {
+            incoming.add(market.getFactionId(), bonus);
+            String source = market == largestHiveWorld ? "Hive world" : "Nearby hive world";
+            incoming.getWeight().modifyFlat(getModId(), bonus, source);
+        }
+    }
+
+    protected float getImmigrationBonus(MarketAPI largestHiveWorld) {
+        float size = largestHiveWorld != null ? largestHiveWorld.getSize() : 3f;
+        return IMMIGRATION_MOD * size;
+    }
+
+    protected MarketAPI getLargestHiveWorld() {
+        return Utils.getLargestMarketWithCondition(this.market.getContainingLocation(), this.market.getFactionId(), TMEIds.HIVE_WORLD);
     }
 
     protected int getMaxMarketSize(MarketAPI market) {
