@@ -140,7 +140,6 @@ public class MegastructureDialogDelegate extends BaseCustomDialogDelegate {
         }
 
         this.industry.setProject(projectSpec);
-        this.industry.startUpgrading();
         this.industry.orbitEntity = (SectorEntityToken) this.entityDropdownPlugin.getSelectedOption();
         this.industry.orbitAngle = Float.parseFloat(this.angleTextFieldPlugin.getTextFieldText());
         this.industry.orbitDays = Float.parseFloat(this.daysTextFieldPlugin.getTextFieldText());

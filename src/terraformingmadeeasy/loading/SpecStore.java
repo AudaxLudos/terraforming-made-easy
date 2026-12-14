@@ -14,7 +14,7 @@ import java.util.Objects;
 public class SpecStore {
     public static void loadTerraformingProjectSpecs() {
         try {
-            JSONArray jsonArray = Global.getSettings().getMergedSpreadsheetDataForMod("id", "data/campaign/terraformingmadeeasy/terraforming_projects.csv", "terraformingmadeeasy");
+            JSONArray jsonArray = Global.getSettings().getMergedSpreadsheetDataForMod("id", "data/campaign/terraformingmadeeasy/terraforming_projects.csv", TMEIds.MOD_ID);
             for (int i = 0; i < jsonArray.length(); i++) {
                 JSONObject rowData = jsonArray.getJSONObject(i);
                 TerraformingProjectSpec spec = new TerraformingProjectSpec();
@@ -89,7 +89,7 @@ public class SpecStore {
 
     public static void loadMegastructureProjectSpecs() {
         try {
-            JSONArray jsonArray = Global.getSettings().getMergedSpreadsheetDataForMod("id", "data/campaign/terraformingmadeeasy/megastructure_projects.csv", "terraformingmadeeasy");
+            JSONArray jsonArray = Global.getSettings().getMergedSpreadsheetDataForMod("id", "data/campaign/terraformingmadeeasy/megastructure_projects.csv", TMEIds.MOD_ID);
             for (int i = 0; i < jsonArray.length(); i++) {
                 JSONObject rowData = jsonArray.getJSONObject(i);
                 MegastructureProjectSpec spec = new MegastructureProjectSpec();
@@ -102,7 +102,7 @@ public class SpecStore {
                 spec.setId(rowData.getString("id"));
                 spec.setCustomEntityId(rowData.getString("customEntityId"));
                 spec.setName(spec.getCustomEntitySpec().getDefaultName());
-                spec.setName(spec.getCustomEntitySpec().getInteractionImage());
+                spec.setIcon(spec.getCustomEntitySpec().getInteractionImage());
 
                 spec.setUnlocked(rowData.optBoolean("unlocked"));
 

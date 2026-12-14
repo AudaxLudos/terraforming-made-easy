@@ -131,7 +131,7 @@ public class DeathWorldListener implements EconomyTickListener, ColonyInteractio
                     }
                     conditions.removeAll(conditionPlugin.suppressedConditions);
                     if (!conditions.isEmpty()) {
-                        MarketConditionAPI condition = conditions.get(new Random().nextInt(conditions.size()));
+                        MarketConditionAPI condition = conditions.get(Misc.random.nextInt(conditions.size()));
                         conditionPlugin.suppressedConditions.add(condition);
                         sendConditionSuppressedMessage(m, condition);
                         log.info(String.format("Suppressing of %s condition in %s by %s", condition.getName(), m.getName(), this.getClass().getName()));

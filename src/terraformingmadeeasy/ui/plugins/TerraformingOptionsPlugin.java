@@ -4,6 +4,7 @@ import com.fs.starfarer.api.Global;
 import com.fs.starfarer.api.campaign.econ.MarketAPI;
 import com.fs.starfarer.api.characters.MarketConditionSpecAPI;
 import com.fs.starfarer.api.ui.*;
+import com.fs.starfarer.api.util.Misc;
 import terraformingmadeeasy.Settings;
 import terraformingmadeeasy.TMEIds;
 import terraformingmadeeasy.Utils;
@@ -91,17 +92,17 @@ public class TerraformingOptionsPlugin extends RefreshableUIPlugin {
 
             TooltipMakerAPI colNameElem = rowPanel.createUIElement(columnOneWidth, 44f, false);
             TooltipMakerAPI colName = colNameElem.beginImageWithText(icon, 40f);
-            colName.addPara(prefix + name + suffix, canAffordAndBuild || this.forCodex ? com.fs.starfarer.api.util.Misc.getBasePlayerColor() : com.fs.starfarer.api.util.Misc.getNegativeHighlightColor(), 0f);
+            colName.addPara(prefix + name + suffix, canAffordAndBuild || this.forCodex ? Misc.getBasePlayerColor() : Misc.getNegativeHighlightColor(), 0f);
             colNameElem.addImageWithText(2f).getPosition().setXAlignOffset(2f);
             rowPanel.addUIElement(colNameElem).setXAlignOffset(-5f);
 
             TooltipMakerAPI colTimeElem = rowPanel.createUIElement(columnWidth, 44f, false);
-            colTimeElem.addPara(com.fs.starfarer.api.util.Misc.getWithDGS(buildTime), com.fs.starfarer.api.util.Misc.getHighlightColor(), 13f).setAlignment(Alignment.MID);
+            colTimeElem.addPara(Misc.getWithDGS(buildTime), Misc.getHighlightColor(), 13f).setAlignment(Alignment.MID);
             colTimeElem.getPosition().rightOfTop(colNameElem, 0f);
             rowPanel.addUIElement(colTimeElem);
 
             TooltipMakerAPI colCostElem = rowPanel.createUIElement(columnWidth, 44f, false);
-            colCostElem.addPara(com.fs.starfarer.api.util.Misc.getDGSCredits(totalCost), canAfford || this.forCodex ? com.fs.starfarer.api.util.Misc.getHighlightColor() : com.fs.starfarer.api.util.Misc.getNegativeHighlightColor(), 13f).setAlignment(Alignment.MID);
+            colCostElem.addPara(Misc.getDGSCredits(totalCost), canAfford || this.forCodex ? Misc.getHighlightColor() : Misc.getNegativeHighlightColor(), 13f).setAlignment(Alignment.MID);
             colCostElem.getPosition().rightOfTop(colTimeElem, 0f);
             rowPanel.addUIElement(colCostElem);
 

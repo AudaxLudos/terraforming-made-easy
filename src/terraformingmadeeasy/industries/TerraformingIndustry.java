@@ -7,7 +7,6 @@ import com.fs.starfarer.api.campaign.comm.CommMessageAPI;
 import com.fs.starfarer.api.campaign.econ.CommoditySpecAPI;
 import com.fs.starfarer.api.campaign.econ.Industry;
 import com.fs.starfarer.api.campaign.econ.MarketAPI;
-import com.fs.starfarer.api.characters.MarketConditionSpecAPI;
 import com.fs.starfarer.api.impl.campaign.econ.impl.BaseIndustry;
 import com.fs.starfarer.api.impl.campaign.ids.Commodities;
 import com.fs.starfarer.api.impl.campaign.ids.Conditions;
@@ -43,10 +42,9 @@ public class TerraformingIndustry extends BaseIndustry {
 
     public static void sendCompletedMessage(MarketAPI market, TerraformingProjectSpec project) {
         if (market.isPlayerOwned()) {
-            MarketConditionSpecAPI spec = Global.getSettings().getMarketConditionSpec(project.getConditionId());
-            String addOrRemoveText = !market.hasCondition(spec.getId()) ? "Added " : "Removed ";
+            String addOrRemoveText = !market.hasCondition(project.getConditionId()) ? "Added " : "Removed ";
             MessageIntel intel = new MessageIntel("Terraforming completed at " + market.getName(), Misc.getBasePlayerColor());
-            intel.addLine(BaseIntelPlugin.BULLET + addOrRemoveText + spec.getName().toLowerCase() + " planet condition");
+            intel.addLine(BaseIntelPlugin.BULLET + addOrRemoveText + project.getName().toLowerCase() + " planet condition");
             intel.setIcon(Global.getSector().getPlayerFaction().getCrest());
             intel.setSound(BaseIntelPlugin.getSoundStandardUpdate());
             Global.getSector().getCampaignUI().addMessage(intel, CommMessageAPI.MessageClickAction.COLONY_INFO, market);
@@ -54,16 +52,11 @@ public class TerraformingIndustry extends BaseIndustry {
     }
 
     public static void terraformPlanet(MarketAPI market, TerraformingProjectSpec project) {
-        MarketConditionSpecAPI spec = Global.getSettings().getMarketConditionSpec(project.getConditionId());
-        if (Global.getSettings().getMarketConditionSpec(spec.getId()) == null) {
-            return;
-        }
-
-        if (market.hasCondition(spec.getId())) {
-            market.removeCondition(spec.getId());
+        if (market.hasCondition(project.getConditionId())) {
+            market.removeCondition(project.getConditionId());
         } else {
-            market.addCondition(spec.getId());
-            market.getFirstCondition(spec.getId()).setSurveyed(true);
+            market.addCondition(project.getConditionId());
+            market.getFirstCondition(project.getConditionId()).setSurveyed(true);
 
             // remove all hated conditions
             if (!project.getHatedConditions().isEmpty()) {
@@ -618,12 +611,11 @@ public class TerraformingIndustry extends BaseIndustry {
 
         if (mode == IndustryTooltipMode.NORMAL || isUpgrading()) {
             if (isUpgrading()) {
-                MarketConditionSpecAPI conditionSpec = Global.getSettings().getMarketConditionSpec(this.project.getConditionId());
                 tooltip.addSectionHeading("Terraforming project", Alignment.MID, oPad);
-                TooltipMakerAPI imageWithText = tooltip.beginImageWithText(conditionSpec.getIcon(), 40f, getTooltipWidth(), false);
+                TooltipMakerAPI imageWithText = tooltip.beginImageWithText(this.project.getIcon(), 40f, getTooltipWidth(), false);
                 imageWithText.addPara("Status: %s", 0f, Misc.getHighlightColor(), "Ongoing");
-                imageWithText.addPara("Action: %s", pad, Misc.getHighlightColor(), !this.market.hasCondition(conditionSpec.getId()) ? "Add" : "Remove");
-                imageWithText.addPara("Condition: %s", pad, Misc.getHighlightColor(), conditionSpec.getName());
+                imageWithText.addPara("Action: %s", pad, Misc.getHighlightColor(), !this.market.hasCondition(this.project.getConditionId()) ? "Add" : "Remove");
+                imageWithText.addPara("Condition: %s", pad, Misc.getHighlightColor(), this.project.getName());
                 imageWithText.addPara("Days Left: %s", pad, Misc.getHighlightColor(), Math.round(this.buildTime - this.buildProgress) + "");
                 tooltip.addImageWithText(oPad);
             } else {
@@ -678,11 +670,10 @@ public class TerraformingIndustry extends BaseIndustry {
     }
 
     public void completeProject() {
-        MarketConditionSpecAPI conditionSpec = Global.getSettings().getMarketConditionSpec(this.project.getConditionId());
         log.info(String.format(
                 "Completed %s %s condition in %s by %s",
-                !this.market.hasCondition(conditionSpec.getId()) ? "Adding" : "Removing",
-                conditionSpec.getName(), getMarket().getName(), getCurrentName()));
+                !this.market.hasCondition(this.project.getConditionId()) ? "Adding" : "Removing",
+                this.project.getName(), getMarket().getName(), getCurrentName()));
 
         sendCompletedMessage();
         terraformPlanet();

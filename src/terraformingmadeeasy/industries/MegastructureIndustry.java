@@ -1,7 +1,6 @@
 package terraformingmadeeasy.industries;
 
 import com.fs.starfarer.api.Global;
-import com.fs.starfarer.api.campaign.CustomEntitySpecAPI;
 import com.fs.starfarer.api.campaign.SectorEntityToken;
 import com.fs.starfarer.api.campaign.StarSystemAPI;
 import com.fs.starfarer.api.campaign.comm.CommMessageAPI;
@@ -284,12 +283,11 @@ public class MegastructureIndustry extends BaseIndustry {
             float pad = 3f;
 
             if (isUpgrading()) {
-                CustomEntitySpecAPI entitySpec = Global.getSettings().getCustomEntitySpec(this.project.getCustomEntityId());
                 tooltip.addSectionHeading("Megastructure project", Alignment.MID, oPad);
-                TooltipMakerAPI imageWithText = tooltip.beginImageWithText(entitySpec.getIconName(), 40f);
+                TooltipMakerAPI imageWithText = tooltip.beginImageWithText(this.project.getIcon(), 40f);
                 imageWithText.addPara("Status: %s", 0f, Misc.getHighlightColor(), "Ongoing");
                 imageWithText.addPara("Action: %s", pad, Misc.getHighlightColor(), "Add");
-                imageWithText.addPara("Megastructure: %s", pad, Misc.getHighlightColor(), entitySpec.getDefaultName());
+                imageWithText.addPara("Megastructure: %s", pad, Misc.getHighlightColor(), this.project.getName());
                 imageWithText.addPara("Days Left: %s", pad, Misc.getHighlightColor(), Math.round(this.buildTime - this.buildProgress) + "");
                 tooltip.addImageWithText(oPad);
             } else {
@@ -333,8 +331,7 @@ public class MegastructureIndustry extends BaseIndustry {
     }
 
     public void completeProject() {
-        CustomEntitySpecAPI entitySpec = Global.getSettings().getCustomEntitySpec(this.project.getCustomEntityId());
-        log.info(String.format("Completion of %s megastructure in %s by %s", entitySpec.getDefaultName(), getMarket().getStarSystem().getName(), getCurrentName()));
+        log.info(String.format("Completion of %s megastructure in %s by %s", this.project.getName(), getMarket().getStarSystem().getName(), getCurrentName()));
 
         sendCompletedMessage();
         buildMegastructure();
@@ -381,7 +378,7 @@ public class MegastructureIndustry extends BaseIndustry {
             GateEntityPlugin.addGateScanned();
             GateEntityPlugin.getGateData().scanned.add(inactiveGate);
             inactiveGate.getCustomPlugin().advance(0f);
-        } else if (Objects.equals(customEntityId, "tme_station")) {
+        } else if (Objects.equals(customEntityId, TMEIds.TME_STATION)) {
             // Pick a random station spec
             WeightedRandomPicker<String> stations = new WeightedRandomPicker<>(StarSystemGenerator.random);
             stations.add("station_side00");
@@ -397,7 +394,7 @@ public class MegastructureIndustry extends BaseIndustry {
             }
             SectorEntityToken station = system.addCustomEntity(null, generateProceduralName(Tags.STATION, parentName), stations.pick(), Factions.PLAYER);
             station.setCircularOrbit(orbitEntity, orbitAngle, orbitRadius, orbitDays);
-            station.setId("system_" + station.getId() + ":tme_station_" + station.getStarSystem().getEntitiesWithTag("tme_station").size());
+            station.setId("system_" + station.getId() + ":tme_station_" + station.getStarSystem().getEntitiesWithTag(TMEIds.TME_STATION).size());
             station.addTag(TMEIds.TME_STATION);
             MarketAPI market = Global.getFactory().createMarket("market_" + station.getId(), station.getName(), 3);
             market.setPrimaryEntity(station);
@@ -409,7 +406,7 @@ public class MegastructureIndustry extends BaseIndustry {
             market.addSubmarket(Submarkets.SUBMARKET_STORAGE);
             market.addSubmarket(Submarkets.LOCAL_RESOURCES);
             market.setPlayerOwned(true);
-            market.addTag("tme_station");
+            market.addTag(TMEIds.TME_STATION);
             market.setSurveyLevel(MarketAPI.SurveyLevel.FULL);
             for (MarketConditionAPI condition : market.getConditions()) {
                 condition.setSurveyed(true);
@@ -429,8 +426,7 @@ public class MegastructureIndustry extends BaseIndustry {
 
     public void sendCompletedMessage() {
         if (this.market.isPlayerOwned()) {
-            CustomEntitySpecAPI entitySpec = Global.getSettings().getCustomEntitySpec(this.project.getCustomEntityId());
-            MessageIntel intel = new MessageIntel(entitySpec.getDefaultName() + " megastructure completed", Misc.getBasePlayerColor());
+            MessageIntel intel = new MessageIntel(this.project.getName() + " megastructure completed", Misc.getBasePlayerColor());
             intel.setIcon(Global.getSector().getPlayerFaction().getCrest());
             intel.setSound(BaseIntelPlugin.getSoundStandardUpdate());
             Global.getSector().getCampaignUI().addMessage(intel, CommMessageAPI.MessageClickAction.COLONY_INFO, this.market);

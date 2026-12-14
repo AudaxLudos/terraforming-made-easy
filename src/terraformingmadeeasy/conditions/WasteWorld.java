@@ -9,12 +9,15 @@ import com.fs.starfarer.api.ui.TooltipMakerAPI;
 import com.fs.starfarer.api.util.Misc;
 import terraformingmadeeasy.TMEIds;
 
+import java.util.List;
+
 public class WasteWorld extends BaseMarketConditionPlugin {
     public static final float OTHER_MARKET_ACCESS_MOD = 0.25f;
     public static final float OTHER_MARKET_HAZARD_MOD = 0.1f;
     public static final float MARKET_HAZARD_MOD = 0.25f;
     public static final float TECH_MINING_MULT = 0.25f;
     public static final int SUPPLY_MOD = 1;
+    public static final String STAT_ID = "tme_waste_world_stat_id";
     public final String[] industryIds = {
             // Vanilla
             Industries.POPULATION, Industries.MINING, Industries.REFINING,
@@ -27,12 +30,12 @@ public class WasteWorld extends BaseMarketConditionPlugin {
     public void apply(String id) {
         for (MarketAPI otherMarket : Misc.getMarketsInLocation(this.market.getContainingLocation(), this.market.getFactionId())) {
             if (otherMarket.hasCondition(TMEIds.WASTE_WORLD)) {
-                otherMarket.getAccessibilityMod().unmodify(id);
-                otherMarket.getHazard().unmodify(id);
+                otherMarket.getAccessibilityMod().unmodify(STAT_ID);
+                otherMarket.getHazard().unmodify(STAT_ID);
                 continue;
             }
-            otherMarket.getAccessibilityMod().modifyFlat(id, OTHER_MARKET_ACCESS_MOD, "Nearby waste world");
-            otherMarket.getHazard().modifyFlat(id, -OTHER_MARKET_HAZARD_MOD, "Nearby waste world");
+            otherMarket.getAccessibilityMod().modifyFlat(STAT_ID, OTHER_MARKET_ACCESS_MOD, "Nearby waste world");
+            otherMarket.getHazard().modifyFlat(STAT_ID, -OTHER_MARKET_HAZARD_MOD, "Nearby waste world");
         }
 
         this.market.getHazard().modifyFlat(id, MARKET_HAZARD_MOD, "Waste World");
@@ -50,10 +53,23 @@ public class WasteWorld extends BaseMarketConditionPlugin {
 
     @Override
     public void unapply(String id) {
-        // Modifier ids are unique per market, so this only removes what this waste world added
-        for (MarketAPI otherMarket : Misc.getMarketsInLocation(this.market.getContainingLocation(), this.market.getFactionId())) {
-            otherMarket.getAccessibilityMod().unmodify(id);
-            otherMarket.getHazard().unmodify(id);
+        List<MarketAPI> marketsInSystem = Misc.getMarketsInLocation(this.market.getContainingLocation(), this.market.getFactionId());
+
+        // This market still has the condition during unapply, so exclude it
+        boolean otherWasteWorldExists = false;
+        for (MarketAPI other : marketsInSystem) {
+            if (other != this.market && other.hasCondition(TMEIds.WASTE_WORLD)) {
+                otherWasteWorldExists = true;
+                break;
+            }
+        }
+
+        // Another waste world still provides the shared bonus, so keep it
+        if (!otherWasteWorldExists) {
+            for (MarketAPI otherMarket : marketsInSystem) {
+                otherMarket.getAccessibilityMod().unmodify(STAT_ID);
+                otherMarket.getHazard().unmodify(STAT_ID);
+            }
         }
 
         this.market.getHazard().unmodify(id);
