@@ -1,3 +1,13 @@
+2.10.15
+#### Not compatible with saves on 2.9.8 or below
+- Fix crash with empty condition ID or custom entity ID for project specs
+- Fix crash when a project finishes for planetary hologram
+- Update aotd ids for compatibility
+- Fix waste world stats stacking on non-waste world markets
+- Optimize waste world stats application
+- Optimize hive world stats application
+- Fix planetary hologram options not appearing
+
 ### 2.10.6
 #### Not compatible with saves on 2.9.8 or below
 - Fix orbital station project market reaching max size after completion
