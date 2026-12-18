@@ -398,6 +398,23 @@ public class TerraformingIndustry extends BaseIndustry {
     }
 
     @Override
+    protected Object readResolve() {
+        super.readResolve();
+
+        if (isUpgrading()) {
+            if (this.project.getName() == null) {
+                this.project = Settings.getTerraformingProjectSpec(this.project.getId());
+                if (this.project == null) {
+                    cancelUpgrade();
+                    log.warn("Failed to get the project spec for an on-going terraforming project. The project for " + getCurrentName() + " has been cancelled");
+                }
+            }
+        }
+
+        return this;
+    }
+
+    @Override
     public void apply() {
         super.apply(true);
     }
@@ -670,11 +687,6 @@ public class TerraformingIndustry extends BaseIndustry {
     }
 
     public void completeProject() {
-        log.info(String.format(
-                "Completed %s %s condition in %s by %s",
-                !this.market.hasCondition(this.project.getConditionId()) ? "Adding" : "Removing",
-                this.project.getName(), getMarket().getName(), getCurrentName()));
-
         sendCompletedMessage();
         terraformPlanet();
         updatePlanetVisuals();
@@ -683,6 +695,11 @@ public class TerraformingIndustry extends BaseIndustry {
             ind.doPreSaveCleanup();
             ind.doPostSaveRestore();
         }
+
+        log.info(String.format("Completed %s %s condition in %s by %s",
+                !this.market.hasCondition(this.project.getConditionId()) ? "Adding" : "Removing",
+                this.project.getName(), getMarket().getName(), getCurrentName()));
+
         this.project = null;
     }
 
