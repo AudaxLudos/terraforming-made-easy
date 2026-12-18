@@ -1,7 +1,7 @@
 [center]
 [img]https://i.imgur.com/TUSJ2jb.gif[/img]
 
-[size=36pt]Terraforming Made Easy [color=blue]2.10.15[/color][/size]
+[size=36pt]Terraforming Made Easy [color=blue]2.10.17[/color][/size]
 
 [url="https://www.patreon.com/posts/104646187"][img]https://img.shields.io/github/downloads/audaxludos/terraforming-made-easy/total?style=for-the-badge&label=Download%20Latest[/img][/url] [url="https://raw.githubusercontent.com/AudaxLudos/terraforming-made-easy/main/CHANGELOG.txt"][img]https://img.shields.io/github/v/release/AudaxLudos/terraforming-made-easy?style=for-the-badge&label=Changelog[/img][/url] [url="https://github.com/AudaxLudos/terraforming-made-easy/releases"][img]https://img.shields.io/badge/Releases%20-%20GitHub%20-%20light%20green?style=for-the-badge[/img][/url]
 
